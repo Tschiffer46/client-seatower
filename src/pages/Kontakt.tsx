@@ -1,53 +1,54 @@
+import { sajt } from '../content/sajt'
+import { External, PageHeader } from '../components/Layout'
+
 export default function Kontakt() {
   return (
-    <div className="max-w-5xl mx-auto px-4 py-16">
-      <h1 className="text-3xl sm:text-4xl font-semibold text-slate-800 mb-2">Kontakt</h1>
-      <p className="text-slate-500 mb-12">Kontakta oss om du har frågor, nyheter eller bilder att bidra med.</p>
+    <div className="max-w-6xl mx-auto px-4 py-16">
+      <PageHeader title="Kontakt" lead="Frågor, nyheter eller bilder att bidra med? Hör av dig." />
 
-      <div className="grid sm:grid-cols-2 gap-6 max-w-2xl">
-        <div className="border border-slate-200 rounded-xl p-6 bg-white">
-          <h2 className="text-sm font-semibold tracking-widest uppercase text-slate-400 mb-3">Allmänt</h2>
-          <a
-            href="mailto:kontakt@havstornet.se"
-            className="text-[#1E3A5F] font-medium hover:underline text-lg"
-          >
-            kontakt@havstornet.se
-          </a>
-          <p className="text-slate-500 text-sm mt-2">Frågor, synpunkter och allmän information.</p>
+      <div className="grid lg:grid-cols-2 gap-8">
+        <div className="space-y-6">
+          <div className="rounded-2xl bg-navy text-white p-7">
+            <h2 className="text-xl font-semibold mb-2">Skriv till oss</h2>
+            <p className="text-sky-100 mb-5">
+              Använd kontaktformuläret — det går till hemsidans redaktör. / Use the contact form to reach us in English.
+            </p>
+            <External href={sajt.kontaktformular} className="inline-block bg-white text-navy px-6 py-3 rounded-full font-semibold hover:bg-sky-50">
+              Öppna kontaktformuläret →
+            </External>
+          </div>
+
+          <div className="rounded-2xl border border-slate-200 bg-white p-7">
+            <h2 className="text-xl font-semibold text-navy mb-3">Här hittar du oss</h2>
+            <address className="not-italic text-lg text-slate-700 mb-5">
+              {sajt.namn}
+              <br />
+              {sajt.adress}
+              <br />
+              {sajt.postadress}
+            </address>
+            <div className="flex flex-wrap gap-3">
+              <External href={sajt.kartaApple} className="px-4 py-2 rounded-full border border-slate-300 font-medium hover:border-navy-light">
+                Apple Kartor
+              </External>
+              <External href={sajt.kartaGoogle} className="px-4 py-2 rounded-full border border-slate-300 font-medium hover:border-navy-light">
+                Google Maps
+              </External>
+            </div>
+          </div>
+
+          <p className="text-slate-600">
+            Bilder från huset delar vi även på{' '}
+            <External href={sajt.instagram} className="text-navy-light font-medium underline">
+              Instagram
+            </External>
+            .
+          </p>
         </div>
 
-        <div className="border border-slate-200 rounded-xl p-6 bg-white">
-          <h2 className="text-sm font-semibold tracking-widest uppercase text-slate-400 mb-3">Bilder & Film</h2>
-          <a
-            href="mailto:media@havstornet.se"
-            className="text-[#1E3A5F] font-medium hover:underline text-lg"
-          >
-            media@havstornet.se
-          </a>
-          <p className="text-slate-500 text-sm mt-2">Skicka in foton eller filmer från Havstornet.</p>
+        <div className="rounded-2xl overflow-hidden border border-slate-200 min-h-[320px]">
+          <iframe className="w-full h-full min-h-[320px]" style={{ border: 0 }} loading="lazy" src={sajt.kartaInbaddning} title="Karta till Havstornet, Rydebäcks Stationsgata 53" />
         </div>
-      </div>
-
-      <div className="mt-12 max-w-2xl">
-        <h2 className="text-sm font-semibold tracking-widest uppercase text-slate-400 mb-3">Adress</h2>
-        <p className="text-slate-700">
-          Brf Havstornet<br />
-          Rydebäcks Stationsgata 53<br />
-          Rydebäck
-        </p>
-      </div>
-
-      {/* Map embed */}
-      <div className="mt-8 max-w-2xl rounded-xl overflow-hidden border border-slate-200">
-        <iframe
-          width="100%"
-          height="300"
-          style={{ border: 0 }}
-          loading="lazy"
-          allowFullScreen
-          src="https://maps.google.com/maps?q=Rydeb%C3%A4cks+Stationsgata+53,+Rydeb%C3%A4ck&output=embed"
-          title="Karta till Havstornet"
-        />
       </div>
     </div>
   )
