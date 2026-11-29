@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build",
-    "preview": "vite preview"
+    "build": "tsc && vite build && node scripts/routes.mjs",
+    "preview": "vite preview",
+    "bilder": "python3 scripts/bilder.py"
   },
   "dependencies": {
     "react": "^18.3.1",
